@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIに作品のブラッシュアップを手伝ってもらおう！ | Stoat Labo</title>
+
+  <!-- ファビコンの設定 -->
+  <link rel="icon" href="../images/icon.webp" type="image/x-icon">
+
+  <!-- Open Graph Protocol (OGP) の設定 -->
+  <meta property="og:title" content="Stoat Labo | Web創作支援サイト">
+  <meta property="og:description" content="同人作家向けWebサイト用テンプレート配布＆Webツール公開サイト">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stoatpolice2.github.io/labo/">
+  <meta property="og:image" content="../images/ogp.webp">
+  <meta property="og:site_name" content="Stoat Labo">
+  <meta property="og:locale" content="ja_JP">
+
+<style>
+    /* ----------------------------------
+        CSS RESET & VARIABLES
+    ---------------------------------- */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #E06D53;
+      --primary-hover: #C8563C;
+      --accent: #E8963E;
+      --bg-main: #FAF7F5;
+      --bg-card: #FFFFFF;
+      --text-main: #332C2B;
+      --text-muted: #7A6E6B;
+      --border: #E6DAD3;
+      --radius: 16px;
+      --grad-primary: linear-gradient(135deg, #E06D53 0%, #E8963E 100%);
+      --grad-hero: linear-gradient(180deg, #FFF5F2 0%, #FAF7F5 100%);
+      --shadow-sm: 0 6px 18px rgba(224, 109, 83, 0.12);
+      --shadow-lg: 0 14px 32px rgba(224, 109, 83, 0.2);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        background-color: var(--bg-main);
+        background-image: radial-gradient(#E8DDD7 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+        color: var(--text-main);
+        line-height: 1.8;
+        padding-bottom: 60px;
+    }
+
+    a {
+        color: var(--primary);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    a:hover {
+        color: var(--primary-hover);
+        text-decoration: underline;
+    }
+
+    p {
+        margin-bottom: 14px;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ----------------------------------
+        HERO AREA
+    ---------------------------------- */
+    .hero {
+        background: var(--grad-hero);
+        border-bottom: 2px dashed #E2D5CE;
+        padding: 55px 20px 45px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(224, 109, 83, 0.12), rgba(232, 150, 62, 0.12));
+        z-index: 0;
+    }
+
+    .hero::before {
+        width: 160px;
+        height: 160px;
+        top: -40px;
+        left: 5%;
+    }
+
+    .hero::after {
+        width: 110px;
+        height: 110px;
+        bottom: 10px;
+        right: 6%;
+    }
+
+    .hero-container {
+        position: relative;
+        z-index: 1;
+        max-width: 820px;
+        margin: 0 auto;
+    }
+
+    .header-title {
+        font-size: 2.05rem;
+        letter-spacing: 0.04em;
+        background: var(--grad-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        line-height: 1.35;
+        display: inline-block;
+        filter: drop-shadow(0 4px 12px rgba(224, 109, 83, 0.2));
+    }
+
+    .header-subtitle {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-top: 12px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+
+    /* ----------------------------------
+        LAYOUT & NAV
+    ---------------------------------- */
+    nav {
+        background: var(--grad-primary);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 15px rgba(224, 109, 83, 0.2);
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: #FFF;
+        display: block;
+        padding: 14px 20px;
+        font-size: 0.93rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    nav a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        text-decoration: none;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto 0;
+        padding: 0 20px;
+    }
+
+    .section {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        padding: 36px;
+        margin-bottom: 36px;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        scroll-margin-top: 70px;
+    }
+
+    .section:hover {
+        box-shadow: 0 8px 24px rgba(224, 109, 83, 0.15);
+    }
+
+    .section-title {
+        font-size: 1.35rem;
+        color: var(--text-main);
+        position: relative;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        padding-left: 14px;
+    }
+
+    .section-title::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 80%;
+        background: var(--grad-primary);
+        border-radius: 4px;
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: repeating-linear-gradient(to right, #E8DDD7, #E8DDD7 6px, transparent 6px, transparent 12px);
+    }
+
+    /* ----------------------------------
+        ARTICLE SPECIFIC STYLES
+    ---------------------------------- */
+    h3.sub-title {
+        font-size: 1.1rem;
+        color: var(--primary);
+        margin: 28px 0 12px 0;
+        padding-bottom: 4px;
+        border-bottom: 1px dashed var(--border);
+        font-weight: bold;
+    }
+
+    .rule-list {
+        list-style: none;
+        margin: 10px 0 15px 0;
+    }
+
+    .rule-list li {
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 8px;
+    }
+
+    .rule-list li::before {
+        content: "🐾";
+        position: absolute;
+        left: 0;
+        font-size: 0.88rem;
+    }
+
+    .alert-box {
+        background-color: #FFF6F3;
+        border: 1px dashed var(--primary);
+        padding: 18px 20px;
+        margin-top: 18px;
+        margin-bottom: 18px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        color: #5A443E;
+    }
+
+    /* ----------------------------------
+        IMAGE STYLES & PORTRAIT (2:3) GRID
+    ---------------------------------- */
+    .image-container {
+        margin: 24px 0;
+        text-align: center;
+    }
+
+    .single-portrait-wrap {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .image-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background-color: #F8F5F3;
+        display: block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .image-frame img:hover {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+
+    .image-frame::after {
+        content: "🔍 拡大表示";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(51, 44, 43, 0.78);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: bold;
+        padding: 4px 11px;
+        border-radius: 20px;
+        pointer-events: none;
+        backdrop-filter: blur(2px);
+        transition: background 0.2s ease;
+    }
+
+    .image-frame:hover::after {
+        background: rgba(224, 109, 83, 0.92);
+    }
+
+    .image-caption {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 8px;
+        font-weight: 600;
+    }
+
+    .img-grid-portrait {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    /* ----------------------------------
+        PROMPT & AI RESPONSE BOXES
+    ---------------------------------- */
+    .prompt-box {
+        background: #FDFBFA;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 18px 0;
+        font-size: 0.93rem;
+    }
+
+    .box-label {
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    blockquote.ai-response {
+        background: #FAF5F2;
+        border-left: 4px solid var(--primary);
+        padding: 20px 22px;
+        border-radius: 0 12px 12px 0;
+        margin: 18px 0;
+        font-size: 0.93rem;
+    }
+
+    blockquote.ai-response strong {
+        color: var(--primary);
+    }
+
+    .ai-step-title {
+        font-weight: bold;
+        color: var(--text-main);
+        background: rgba(224, 109, 83, 0.1);
+        padding: 4px 10px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 14px 0 6px 0;
+    }
+
+    .layer-order-list {
+        margin: 8px 0 12px 22px;
+        font-size: 0.9rem;
+    }
+
+    .layer-order-list li {
+        margin-bottom: 4px;
+    }
+
+    /* ----------------------------------
+        MODAL (LIGHTBOX) STYLES
+    ---------------------------------- */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(4px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        padding: 20px;
+    }
+
+    .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        max-width: 90%;
+        max-height: 85vh;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        object-fit: contain;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        color: #fff;
+        font-size: 35px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+        color: var(--accent);
+    }
+
+    footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-top: 60px;
+    }
+
+    @media (max-width: 600px) {
+        .hero { padding: 40px 15px 30px; }
+        .header-title { font-size: 1.5rem; }
+        .header-subtitle { font-size: 0.88rem; }
+        nav ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 10px; }
+        nav a { padding: 10px 14px; font-size: 0.88rem; }
+        .container { margin-top: 24px; padding: 0 12px; }
+        .section { padding: 22px 18px; margin-bottom: 20px; }
+        .single-portrait-wrap { max-width: 240px; }
+        .img-grid-portrait { gap: 12px; }
+        blockquote.ai-response { padding: 16px; }
+    }
+</style>
+</head>
+<body>
+
+    <!-- メインビジュアル -->
+    <header class="hero">
+        <div class="hero-container">
+            <h1 class="header-title">AIに作品のブラッシュアップを手伝ってもらおう！</h1>
+            <p class="header-subtitle">作品を「自分の手で」よりレベルアップさせるためのAI相談術</p>
+        </div>
+    </header>
+
+    <!-- ナビゲーション -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">Stoat Labo TOP</a></li>
+            <li><a href="#illust-finish">イラスト仕上げ</a></li>
+            <li><a href="#illust-color">塗り・配色相談</a></li>
+            <li><a href="#novel-proof">小説の誤字チェック</a></li>
+            <li><a href="#novel-advice">小説の構成改善</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- 導入 -->
+        <section class="section">
+            <h2 class="section-title">はじめに</h2>
+            <p>イラストを描いたり小説を書いたりしていると、「イラストをもっと綺麗に見せたいけど、どう加工すればいいんだろう」「小説の誤字脱字チェックに時間がかかりすぎる……」といった悩みにぶつかることも多いですよね。</p>
+            <p>そんなときは、AI（今回は「Gemini」を使用）に相談して、自分の作品を<strong>「自分の手で」</strong>レベルアップさせてみませんか？</p>
+
+            <div class="alert-box">
+                <strong>※この記事について</strong><br>
+                この記事で紹介するのは<strong>「AIに作品のアドバイスをもらう方法」</strong>であり、「AIに作品そのものを生成してもらう方法」ではありません。
+            </div>
+        </section>
+
+        <!-- 1. イラストの仕上げ作業 -->
+        <section id="illust-finish" class="section">
+            <h2 class="section-title">1. イラストの「仕上げ作業（加工）」のアドバイスをもらう</h2>
+            <p>まずは、イラストの仕上げについての相談例です。</p>
+
+            <div class="image-container">
+                <div class="single-portrait-wrap">
+                    <div class="image-frame">
+                        <img src="../images/column/column25.webp" alt="加工前の自作イラスト（人物と背景の合成状態）" onclick="openModal(this.src)">
+                    </div>
+                    <p class="image-caption">加工前のイラスト（人物と背景を合成した状態）</p>
+                </div>
+            </div>
+
+            <p>こちらは私が自作したイラストです。キャラクターの作画のみを自分で行い、フリーの背景素材を合成したものなのですが、どうにも人物と背景が馴染んでいません。</p>
+            <p>そこで、AIのチャットにこの画像を添付して、以下のプロンプト（指示文）を送信してみました。</p>
+
+            <div class="prompt-box">
+                <p class="box-label">💬 送信したプロンプト</p>
+                <p>添付したイラストは、「自分が描いたキャラクターの画像」に「背景画像」を合成したものです。<br>
+                この画像のキャラクターと背景を、より自然に馴染ませるための加工のアドバイスをしてください。使用しているペイントツールはFireAlpacaです。</p>
+            </div>
+
+            <p>すると、AIから以下のような具体的なアドバイスが返ってきました（一部抜粋）</p>
+
+            <blockquote class="ai-response">
+                <p class="box-label">🤖 AIからのアドバイス</p>
+                <p>現在、キャラクターが背景の上に「切り抜かれて貼られている」ように見える主な理由は、色温度の差（寒色のパーカー vs 暖色の背景）と主線の強さ・質感の違いです。FireAlpacaで手軽に実践でき、一気に一体感が出る加工のアドバイスをまとめました。</p>
+
+                <p class="ai-step-title">1. 全体の色味（色温度）を統一する【効果大】</p>
+                <p>背景が暖色系なのに対し、パーカーの水色が少しクール（青白い）ため、キャラクターの肌や服にも秋の空気感（暖かい色）を乗せると劇的に馴染みます。</p>
+                <ul class="rule-list">
+                    <li><strong>環境光の追加（オーバーレイ／スクリーン）：</strong> キャラクターのレイヤーの上に新規レイヤーを作成して「クリッピング」し、ブレンドモードを「オーバーレイ」または「スクリーン」にします。背景から拾った淡いオレンジや黄色をエアブラシでふんわり全体に乗せ、不透明度を15〜30%程度に下げてみてください。</li>
+                    <li><strong>影色の調整（乗算）：</strong> パーカーの影の部分に、背景と同じ暖色系の薄いオレンジやピンクを「乗算」レイヤー（不透明度20〜40%）で薄く重ねると、反射光が表現されて背景との距離が縮まります。</li>
+                </ul>
+
+                <p class="ai-step-title">2. 主線（線画）の色を馴染ませる</p>
+                <p>背景の枠線や紅葉は輪郭が柔らかく、主線が茶色〜オレンジ系で描かれています。一方、キャラクターの主線は場所によって少し黒・グレー寄りでくっきりしているため、ここを合わせるだけでイラスト全体のテイストが揃います。</p>
+                <ul class="rule-list">
+                    <li><strong>色トレスの強化：</strong> 線画レイヤーの上に新規レイヤーを「クリッピング」し、肌や髪、服のパーツごとに馴染む濃いめの茶色や赤茶色、濃い青紫などで主線を塗りつぶします。特に顔周りや髪の毛の線を赤みのある茶色にすると、背景の紅葉と調和しやすくなります。</li>
+                </ul>
+
+                <p class="ai-step-title">3. 「前後関係」と「光の回り込み」を作る</p>
+                <p>背景素材とキャラクターの境界線を曖昧にすることで、空間の中にキャラクターがいるような奥行きが生まれます。</p>
+                <ul class="rule-list">
+                    <li><strong>落ち葉を手前に散らす：</strong> 現在の画像では、紅葉やイチョウがすべてキャラクターの後ろ（または枠線上）に配置されています。背景の落ち葉をいくつか複製・切り抜きしてキャラクターより上のレイヤーに配置し、手前を舞っているように見せると立体感が出ます。（手前の葉に「フィルタ」＞「ガウスぼかし」を弱くかけるとさらに効果的です）</li>
+                    <li><strong>フチ光（リムライト）を入れる：</strong> キャラクターの上に新規レイヤーをクリッピングし、ブレンドモードを「加算・発光」にします。髪の毛の輪郭や肩、帽子のフチに沿って、細めのペンやエアブラシで淡いオレンジ〜クリーム色の光を入れると、背景の光がキャラクターに当たっているように見えます。</li>
+                </ul>
+
+                <p class="ai-step-title">4. 仕上げの質感統一（空気感の追加）</p>
+                <ul class="rule-list">
+                    <li><strong>最上位レイヤーでの色調補正：</strong> キャラクターと背景の一番上に新規レイヤーを作り、淡いクリーム色や薄いオレンジで塗りつぶします。ブレンドモードを「ソフトライト」や「オーバーレイ」にして不透明度を10〜15%程度にすると、画面全体に統一感のあるフィルターがかかります。</li>
+                    <li><strong>水彩境界やノイズの活用：</strong> 背景の紅葉が水彩・イラスト調の柔らかいタッチなので、仕上げに一番上のレイヤーに薄くノイズを乗せたり、キャラクターの影のフチを少しだけぼかしたりすると、素材のタッチと完全に一体化します。</li>
+                </ul>
+
+                <p style="margin-top: 12px;">まずは「1. 全体の色味を統一する（オーバーレイで淡いオレンジを乗せる）」と「3. 落ち葉を数枚だけキャラの手前に持ってくる」の2点から試していただくと、変化が分かりやすくおすすめです。</p>
+            </blockquote>
+
+            <p>このように、<strong>使用しているペイントソフト名まで伝える</strong>と、そのソフトの機能やメニュー名に応じた具体的な手順を教えてくれます。</p>
+            <p>このアドバイスをもとに実践してみた画像がこちらです。</p>
+
+            <div class="image-container">
+                <div class="img-grid-portrait">
+                    <div>
+                        <div class="image-frame">
+                            <img src="../images/column/column25.webp" alt="加工前のイラスト" onclick="openModal(this.src)">
+                        </div>
+                        <p class="image-caption">【Before】加工前</p>
+                    </div>
+                    <div>
+                        <div class="image-frame">
+                            <img src="../images/column/column26.webp" alt="アドバイスをもとに加工した後のイラスト" onclick="openModal(this.src)">
+                        </div>
+                        <p class="image-caption">【After】加工後</p>
+                    </div>
+                </div>
+            </div>
+
+            <p>「キャラクターが浮いている感」が薄れ、背景とぐっと馴染んだのではないでしょうか。</p>
+        </section>
+
+        <!-- 2. パーツごとの塗り方・配色 -->
+        <section id="illust-color" class="section">
+            <h2 class="section-title">2. パーツごとの「塗り方・配色」のアドバイスをもらう</h2>
+            <p>次は、塗りのテクニックについて質問してみました。</p>
+
+            <div class="prompt-box">
+                <p class="box-label">💬 送信したプロンプト</p>
+                <p>キャラクターの瞳の塗り方について「こうするとグッと魅力的に見える！」というポイントを教えていただきたいです。</p>
+            </div>
+
+            <p>返ってきたアドバイスがこちらです（一部抜粋）</p>
+
+            <blockquote class="ai-response">
+                <p class="box-label">🤖 AIからのアドバイス</p>
+                <p>FireAlpacaでキャラクターの瞳に透明感と宝石のような煌めきを与える、「瞳の塗り方・5つの鉄則」をお伝えします。</p>
+
+                <p class="ai-step-title">1. 上半分の「濃い影」と、下半分の「鮮やかな反射光」のコントラスト</p>
+                <p>瞳がのっぺり見える原因は、全体が同じ明るさになっていることです。瞳は「球体（ガラス玉）」なので、上半分はまつ毛の影で暗く、下半分は光を透過して明るく光ります。</p>
+                <ul class="rule-list">
+                    <li><strong>上半分：</strong> ベースの色を塗ったあと、「乗算」レイヤーで上半分に濃い影を入れます。このとき、単なる黒やグレーではなく、瞳の色より少し紫・青寄りの濃い色を使うと深みが出ます。</li>
+                    <li><strong>下半分（最重要）：</strong> 瞳の下半分に、「加算・発光」または「覆い焼き」レイヤーを使い、エアブラシで明るく鮮やかな色（水色、ピンク、黄緑、オレンジなど）を三日月型に入れます。</li>
+                </ul>
+
+                <p class="ai-step-title">2. 瞳孔（真ん中の丸）の周りに「色相をずらした光」を置く</p>
+                <p>瞳孔の密度を上げるには「瞳孔のフチ」に情報を足します。</p>
+                <ul class="rule-list">
+                    <li>瞳孔を描いたあと、そのすぐ外側を囲むように、ベースの色とは違う色相の鮮やかな色（例：紫の瞳なら鮮やかな青やマゼンタ、青い瞳ならエメラルドグリーンや黄色）を細く入れます。</li>
+                    <li>これだけで「色が複雑に混ざり合った奥行きのある瞳」に見えます。</li>
+                </ul>
+
+                <p class="ai-step-title">3. 「白目（強膜）」の影を丁寧に塗る</p>
+                <p>意外と見落とされがちですが、白目の塗り方で瞳の立体感が大きく変わります。</p>
+                <ul class="rule-list">
+                    <li>白目を真っ白（#FFFFFF）のままで終わらせず、少し青みや紫みを帯びた薄いグレーで上まぶたの影を落とします。</li>
+                    <li>影と白い部分の境目に、ほんの少しだけ彩度の高い水色やピンクをエアブラシでぼかして入れると、うるうるとした透明感が出ます。</li>
+                </ul>
+
+                <p class="ai-step-title">4. ハイライト（白い光）は「大・小のセット」＋「ぼかし」で入れる</p>
+                <p>ハイライトの入れ方ひとつで、生気や煌びやかさが劇的に変わります。</p>
+                <ul class="rule-list">
+                    <li><strong>大小のバランス：</strong> 大きな丸いハイライトを1つ入れたら、その対角線上（反対側の下など）にごく小さな点（ゴミのような光）を1〜2個散らします。</li>
+                    <li><strong>縁を少し発光させる：</strong> ハイライトを描いたレイヤーを複製し、下のレイヤーに「ガウスぼかし（数値3〜5程度）」をかけてブレンドを「加算・発光」にします。光の粒がじんわりと輝き、CGらしいリッチな瞳になります。</li>
+                </ul>
+
+                <p class="ai-step-title">5. 「まつ毛」に瞳の色を映り込ませる（色トレス＆オーバーレイ）</p>
+                <ul class="rule-list">
+                    <li>上まつ毛（線画）の真ん中あたり、ちょうど瞳の真上にくる部分に、「オーバーレイ」または「加算・発光」レイヤー（クリッピング）で、瞳と同じ鮮やかな色をエアブラシで軽く乗せます。</li>
+                    <li>まつ毛が黒一色ではなくなり、瞳の輝きがまつ毛に反射しているような、プロっぽい抜け感が生まれます。</li>
+                </ul>
+
+                <p class="ai-step-title">FireAlpacaでの推奨レイヤー順（下から上へ）</p>
+                <ol class="layer-order-list">
+                    <li>白目（＋クリッピングで青紫系の影）</li>
+                    <li>瞳のベースカラー（塗りつぶし）</li>
+                    <li>乗算レイヤー（上半分の濃い影・瞳孔）</li>
+                    <li>オーバーレイ / 通常レイヤー（瞳孔周りの差し色・細かい虹彩の線）</li>
+                    <li>加算・発光レイヤー（下半分の三日月型の反射光・ぼかした光）</li>
+                    <li>まつ毛・線画（＋クリッピングで色トレス＆瞳の色の映り込み）</li>
+                    <li>一番上の通常 / 加算・発光レイヤー（くっきりした白いハイライト大小）</li>
+                </ol>
+
+                <p style="margin-top: 12px;">まずは今の描き方に、「①下半分の『加算・発光』の三日月光」と「⑤まつ毛への瞳の色乗せ」の2つを足すだけでも、目元の印象がガラッと変わりますよ！<br>
+                もしよろしければ、現在描かれているキャラクターの「髪色と瞳色の組み合わせ」を教えていただければ、そのキャラが一番映える具体的な差し色（影色や発光色）の配色パターンもご提案できますが、いかがでしょうか？</p>
+            </blockquote>
+
+            <p>ほどほど絵描きの自分は「へえええ、まつ毛に瞳の映り込みを塗るのか〜！」と感心してしまいました。</p>
+            <p>さらに、回答の最後にあるように「キャラクターの髪と目の色に応じた配色」まで提案してくれるとのこと。そこで、続けてこんなプロンプトを送ってみました。</p>
+
+            <div class="prompt-box">
+                <p class="box-label">💬 送信したプロンプト</p>
+                <p>いま描いているキャラクターは、「明るい茶髪＋紫色の瞳」というカラーリングです。</p>
+            </div>
+
+            <p>すると、キャラクターの配色に特化したレシピを教えてくれました！</p>
+
+            <blockquote class="ai-response">
+                <p class="box-label">🤖 AIからのアドバイス</p>
+                <p>「明るい茶髪（ライトブラウン〜ハニーブロンド系）＋紫色の瞳」は、暖色（茶・金）と寒色〜中間色（紫）のコントラストが効く、非常に華やかで映える王道のカラーリングです！<br>
+                このキャラクターの瞳と髪を、FireAlpacaで宝石級に輝かせるための「具体的なおすすめ配色レシピ」をご提案します。</p>
+
+                <p class="ai-step-title">1. 「紫色の瞳」を宝石のように輝かせる配色レシピ</p>
+                <p>紫の瞳は、単なる濃い紫と薄い紫だけで塗ると重たい印象になりがちです。「青」と「ピンク」の要素を両極端に混ぜることで、一気に透明感と煌びやかさが出ます。</p>
+                <ul class="rule-list">
+                    <li><strong>ベースカラー（下塗り）：</strong> 少し青み寄りの鮮やかなバイオレット（藤色〜紫）</li>
+                    <li><strong>上半分の影（乗算レイヤー）：</strong> 暗い紫ではなく、「深い紺色（ネイビー〜藍紫）」を使います。暗い青系にすることで、瞳の奥行きとクールな透明感が出ます。</li>
+                    <li><strong>瞳孔のフチの差し色（通常 / オーバーレイ）：</strong> 瞳孔のすぐ外側に、「鮮やかなマゼンタ（赤紫）」か「シアン（水色）」を細く入れます。</li>
+                    <li><strong>下半分の反射光（加算・発光レイヤー）：</strong> ここが一番のポイントです。紫の同系色ではなく、「明るいピンク（コーラルピンク〜桜色）」または「スカイブルー（水色）」をエアブラシで三日月型に入れます。<br>
+                    ・<strong>ピンク系を入れると：</strong> 温かみと可愛らしさ、ドラマチックな輝きが出ます。<br>
+                    ・<strong>水色系を入れると：</strong> ガラス玉のようなクールで澄んだ透明感が出ます。</li>
+                    <li><strong>まつ毛への映り込み（オーバーレイ / 加算・発光）：</strong> 上まつ毛の中央（瞳の真上）に、「鮮やかな赤紫〜ピンク」をふわっと乗せます。</li>
+                </ul>
+
+                <p class="ai-step-title">2. 瞳を引き立てる「明るい茶髪」の配色レシピ</p>
+                <p>瞳の「紫」をより鮮やかに際立たせるため、茶髪の影には「赤み・オレンジみ」を強く意識すると、画面全体の色数が豊かになり、リッチな色合いになります。</p>
+                <ul class="rule-list">
+                    <li><strong>髪の影（乗算レイヤー）：</strong> 茶色をそのまま暗くした焦げ茶ではなく、「赤茶色〜レンガ色（テラコッタ系）」や「くすみピンクブラウン」で影を塗ります。</li>
+                    <li><strong>影のフチのグラデーション（乗算レイヤーを不透明度保護）：</strong> 明るい髪と影の境目に、エアブラシで「鮮やかなオレンジ」を軽く吹きます。</li>
+                    <li><strong>ハイライト（加算・発光レイヤー）：</strong> 髪の天使の輪や毛先の光には、白ではなく「薄いクリームイエロー」や「淡いピンクオレンジ」を使うと、茶髪が金色に輝いているような柔らかい光沢が出ます。</li>
+                </ul>
+
+                <p class="ai-step-title">おすすめの仕上げワンポイント</p>
+                <p>「茶髪＋紫の瞳」のキャラクターは、背景や逆光（リムライト）に「夕日のオレンジ」か「朝日の水色〜淡いピンク」のどちらを持ってきても完璧に調和します。<br>
+                FireAlpacaで塗る際は、まず瞳のレイヤーに「①上半分の紺色（乗算）」と「②下半分の明るいピンクまたは水色（加算・発光）」の2色を置くところから試してみてください。それだけで、紫の瞳がパッと発光したように美しく見えますよ！</p>
+            </blockquote>
+
+            <p>「反射光をピンクにした場合と水色にした場合の印象の違い」まで解説してくれて、とても具体的でわかりやすいですね。</p>
+            <p>ネット上にも無料のCGイラスト講座やメイキングはたくさんありますが、AIならではの大きな利点は、汎用的な解説ではなく<strong>「いま自分が描いている作品に合わせたオーダーメイドのアドバイス」</strong>をもらえる点だと思います。</p>
+            <p>ほかにも「デッサンの狂いをチェックしてもらう」「線の強弱のつけ方を教えてもらう」など、さまざまな質問に対応してくれるので、ぜひ活用してみてください！</p>
+        </section>
+
+        <!-- 3. 小説の誤字・脱字・表記揺れチェック -->
+        <section id="novel-proof" class="section">
+            <h2 class="section-title">3. 小説の「誤字・脱字・表記揺れ」をチェックしてもらう</h2>
+            <p>続いては小説編です。文字書きさんを悩ませがちなのが、「推敲に時間がかかる」「何度読み返しても誤字脱字が見つかる」という問題。これもAIの力を借りて効率よく解決しましょう！</p>
+            <p>以下は、実際に私が書いた小説の推敲をAIに依頼した際の指摘（一部抜粋）です。</p>
+
+            <h3 class="sub-title">ケース①：プロ野球を題材にした小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【該当箇所】</strong> 「オリックスブルーウェーブ」と「オリックス・ブルーウェーブ」／「ファール」と「ファウル」／「一軍」と「1軍」（見出し内「高卒ドラ1」）</p>
+                <p><strong>【指摘内容】</strong> 球団名の中黒の有無、野球用語の表記、漢数字と算用数字の混在が見られます。見出し内の「ドラ1」は新聞見出し風の演出として自然ですが、球団名や野球用語は統一すると読みやすくなります。</p>
+                <p><strong>【修正案】</strong></p>
+                <ul class="rule-list">
+                    <li><strong>球団名：</strong> 「オリックス・ブルーウェーブ」または「オリックスブルーウェーブ」のどちらかに統一。</li>
+                    <li><strong>野球用語：</strong> 一般的には「ファウル」ですが、作中で「ファール」が複数回使われているため、そのまま「ファール」で統一して問題ありません。</li>
+                </ul>
+            </blockquote>
+            <p>単に「表記揺れ」を指摘するだけでなく、「見出し内の『ドラ1』は新聞見出し風の演出として自然」「作中の頻度に合わせて統一してOK」といった、<strong>作品の文脈を踏まえた柔軟な提案</strong>をしてくれます。</p>
+
+            <h3 class="sub-title">ケース②：ファンタジー小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【該当箇所】</strong> 「天馬騎士が地上へ墜落していく中、更に追い打ちをかけるように歩兵部隊が複数方向から騎手たちを取り囲む。地上へと落下した天馬は体を地面に打ち付けたらしく、騎手が鞍から投げ出される姿が遠目に見えた。」</p>
+                <p><strong>【指摘内容】</strong> 1文目で「天馬騎士が墜落し、歩兵部隊が騎手たちを取り囲む」と描写した直後に、2文目で「天馬が地面に打ち付けられ、騎手が鞍から投げ出される」と時間が少し巻き戻ったような順序になっています。</p>
+                <p><strong>【改善案】</strong> 「天馬騎士が地上へ墜落していく中、体を地面に打ち付けた天馬の鞍から騎手が投げ出される姿が遠目に見えた。更に追い打ちをかけるように、歩兵部隊が複数方向から彼らを取り囲む。」と順序を入れ替えると、情景が時系列通りにすっと頭に入ってきます。</p>
+            </blockquote>
+            <p>文章の前後関係がおかしくないか、読者が混乱しないかといった「文章の流れ」までチェックし、自然な改善案を出してくれました。</p>
+
+            <h3 class="sub-title">ケース③：三国志小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【該当箇所】</strong> 「孤立した句安と李韶は魏軍に降伏し、蜀軍は多くの将兵を失ったのである。」</p>
+                <p><strong>【指摘内容】</strong> 前半で「句安と李歆に一万五千の兵を与えて」とあり、史実でも「李歆（りきん）」ですので、「李韶」は誤記と思われます。</p>
+                <p><strong>【修正案】</strong> 「孤立した句安と李歆は魏軍に降伏し、蜀軍は多くの将兵を失ったのである。」</p>
+                <hr style="border: none; border-top: 1px dashed var(--border); margin: 12px 0;">
+                <p><strong>【該当箇所】</strong> 「第六次北伐――候和および洮陽の戦いでの敗北も、」</p>
+                <p><strong>【指摘内容】</strong> 地名は「候和」ではなく、直後の文でも使われている「侯和（こうわ）」が正しい表記です。</p>
+                <p><strong>【修正案】</strong> 「第六次北伐――侯和および洮陽の戦いでの敗北も、」</p>
+            </blockquote>
+            <p>似たような人名や、変換ミスしやすい地名・漢字が多い歴史ジャンルでも、<strong>文脈や史実と照らし合わせて</strong>的確に誤字を見つけてくれます。</p>
+            <p>このように、誤字・脱字だけでなく、同音異義語の誤変換や「読者に誤解を与えそうな文章」まで指摘し、代替案を提示してくれます。作業効率が数十分〜数時間はアップするので、締め切り前の忙しい時期には特に心強い味方です（もちろん、最終的な確認は自分の目でも行いましょう！）</p>
+        </section>
+
+        <!-- 4. 小説の構成・描写アドバイス -->
+        <section id="novel-advice" class="section">
+            <h2 class="section-title">4. 小説をより面白くするための「構成・描写」のアドバイスをもらう</h2>
+            <p>「誤字脱字だけでなく、物語としてもっと面白くしたい！」というときも、AIに感想や改善点を聞くのが有効です。他人に見せる前の「最初の読者」として、客観的な意見をもらうことができます。</p>
+
+            <div class="alert-box">
+                <strong>💡 プロンプトのコツ</strong><br>
+                AIは基本的にユーザーの作品を褒めてくれます。「褒めるだけでなく、しっかり改善点も教えてほしい！」という場合は、プロンプトに<strong>「悪い点も遠慮なく書いてください」「改善点を5つあげてください」</strong>といった一文を入れておくのがおすすめです。
+            </div>
+
+            <p>実際に「改善点」をリクエストした際のAIの指摘がこちらです（一部抜粋）</p>
+
+            <h3 class="sub-title">ケース①：プロ野球を題材にした小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【改善点分析：野球のルール・用語および表現の細部のブラッシュアップ】</strong></p>
+                <p><strong>問題点：</strong> 日本シリーズ第六戦の試合前描写で、Aの登板が1試合ずれたことに対して「DH制が適用されないホーム球場で投げさせることにしたようだ」とBが推測する場面があります。当時のパ・リーグ本拠地ならDH制あり、セ・リーグ本拠地ならDH制なしなので設定自体は合っていますが、「六戦目にずらし」の理由として「一戦目（東京ドーム）ではなくあえて六戦目（東京ドーム）に回した」背景がもう一言あるとより自然です。</p>
+            </blockquote>
+
+            <h3 class="sub-title">ケース②：ファンタジー小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【改善点分析：終戦直前のA側の戦闘描写の補完】</strong></p>
+                <p><strong>問題点：</strong> 冒頭でAが「白き竜の咆哮」を聞いて昏倒し、目覚めた際には「天馬騎士の返り血を浴びていた」と描写されていますが、本編中のA視点は「南東からの天馬騎士の襲撃を迎撃し始めたところ」で終わっており、返り血を浴びるほどの激戦や白き竜の咆哮を聞くまでの流れが少し飛んでいます。<br>
+                Bの台詞で「魔力の使いすぎと精神的な疲労」とフォローはされているものの、Aが限界まで魔力を振り絞った決定的な瞬間（あるいは拠点を守り切った瞬間）が1〜2段落あると、冒頭の昏倒との繋がりがより劇的になります。</p>
+                <p><strong>改善案：</strong> 中盤の天馬騎士迎撃シーンの終盤に、敵の執拗な波状攻撃をAが魔力の限界まで使い切って退け、そこへ白き竜の咆哮が響く——という数行のブリッジ描写を加えると、冒頭シーンと完璧にリンクします。</p>
+            </blockquote>
+
+            <h3 class="sub-title">ケース③：三国志小説の場合</h3>
+            <blockquote class="ai-response">
+                <p><strong>【改善点分析：戦闘・戦局パートの視点の整理】</strong></p>
+                <p><strong>問題点：</strong> 麴山の戦いや洮陽の戦い、鍾会の侵攻において、地名や武将名（陳泰、郭淮、司馬望、鄧艾、諸葛緒、鍾会など）と兵力数の説明が続く箇所があり、歴史に詳しくない読者には情報過多になる恐れがあります。</p>
+                <p><strong>改善案：</strong> 戦況の詳細は「メインキャラクターの心理や行動に影響を与える要素」に絞り、地図上の動きは簡潔にまとめると、人間ドラマとしての没入感が途切れません。</p>
+            </blockquote>
+
+            <p>プロ野球のルールや歴史の背景なども踏まえたうえで、「読者目線で違和感があるポイント」と「具体的な改善案」を提案してくれます。</p>
+            <p>とはいえAIも完璧ではなく、時には事実と異なる情報を混ぜてくることもあります。ルールや時代考証に関しては、他の参考資料とも組み合わせて「どの情報を採用するか」を自分で判断するのが大切です。</p>
+        </section>
+
+        <!-- まとめ -->
+        <section class="section">
+            <h2 class="section-title">まとめ</h2>
+            <p>創作者のあいだでは、AIに対して抵抗感や複雑な思いを抱く方も少なくないと思います。</p>
+            <p>しかし、作品を丸ごと作らせるのではなく、今回紹介したように「自分の作品の良き相談相手・優秀なアシスタント」として活用する方法もあります。ペイントツールやテキストエディタと同じように、<strong>「自分の創作を助けるツールのひとつ」</strong>として、うまく付き合ってみるのもいいのではないでしょうか。</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; Stoat Labo / okojo All Rights Reserved.</p>
+    </footer>
+
+    <!-- モーダル表示用エリア -->
+    <div id="imageModal" class="modal-overlay" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" class="modal-content" src="" alt="拡大画像">
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = imageSrc;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        // ESCキーでもモーダルを閉じられるように設定
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
