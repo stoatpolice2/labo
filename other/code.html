@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML/CSS 英単語リスト | Stoat Labo</title>
+    
+  <!-- ファビコンの設定 -->
+  <link rel="icon" href="../images/icon.webp" type="image/x-icon">
+
+  <!-- Open Graph Protocol (OGP) の設定 -->
+  <meta property="og:title" content="Stoat Labo | Web創作支援サイト">
+  <meta property="og:description" content="同人作家向けWebサイト用テンプレート配布＆Webツール公開サイト">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stoatpolice2.github.io/labo/">
+  <meta property="og:image" content="../images/ogp.webp">
+  <meta property="og:site_name" content="Stoat Labo">
+  <meta property="og:locale" content="ja_JP">  
+  
+  <style>
+    :root {
+      --bg-color: #f9fbe7;          /* とても明るい黄緑がかった背景 */
+      --surface-color: #ffffff;     /* カード背景 */
+      --primary-green: #2e7d32;     /* 見出し・アクセント用の濃い緑 */
+      --fresh-green: #66bb6a;       /* 爽やかな緑 */
+      --lime-green: #c5e1a5;        /* 明るい黄緑 */
+      --soft-yellow: #fff59d;       /* 明るめの黄色 */
+      --pale-yellow: #fffde7;       /* ごく薄い黄色 */
+      --text-main: #263238;
+      --text-sub: #546e7a;
+      --border-color: #dcedc8;
+      --shadow: 0 4px 12px rgba(46, 125, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* ページ全体のスムーススクロールを有効化 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, #d4e157 0%, #81c784 100%);
+      color: #1b5e20;
+      padding: 28px 16px 36px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back-btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--primary-green);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--fresh-green);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      transition: background-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .back-btn-top:hover {
+      background-color: var(--soft-yellow);
+      transform: translateY(-1px);
+    }
+
+    .top-nav {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* メインコンテナ */
+    main {
+      max-width: 960px;
+      margin: -20px auto 0;
+      padding: 0 16px;
+    }
+
+    /* 案内役の吹き出しエリア */
+    .guide-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background-color: var(--surface-color);
+      border: 3px solid var(--lime-green);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .guide-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--soft-yellow);
+      background-color: var(--pale-yellow);
+      flex-shrink: 0;
+    }
+
+    .guide-speech {
+      position: relative;
+      background-color: var(--pale-yellow);
+      border: 2px solid #f0e68c;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .guide-speech::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 22px;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 12px solid #f0e68c;
+    }
+
+    .guide-speech::after {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 24px;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 10px solid var(--pale-yellow);
+    }
+
+    /* カテゴリジャンプ目次 */
+    .toc-nav {
+      background-color: var(--surface-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--primary-green);
+      margin-bottom: 10px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .toc-list a {
+      display: inline-block;
+      background-color: #f1f8e9;
+      color: var(--primary-green);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--lime-green);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .toc-list a:hover {
+      background-color: var(--fresh-green);
+      color: #ffffff;
+    }
+
+    /* セクション見出し */
+    .category-section {
+      margin-bottom: 40px;
+      scroll-margin-top: 16px;
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      color: var(--primary-green);
+      background: linear-gradient(90deg, var(--soft-yellow) 0%, var(--lime-green) 100%);
+      padding: 10px 18px;
+      border-left: 6px solid var(--primary-green);
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* 単語カードグリッド */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .word-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--fresh-green);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .word-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 2px dashed var(--lime-green);
+      padding-bottom: 8px;
+    }
+
+    .word-en {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--primary-green);
+      background-color: #f1f8e9;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .word-meaning {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #558b2f;
+    }
+
+    .word-comment {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      background-color: var(--pale-yellow);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #fdd835;
+      flex-grow: 1;
+    }
+
+    /* フッター・戻るボタン */
+    .bottom-nav {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .back-btn-bottom {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--primary-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+      transition: background-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .back-btn-bottom:hover {
+      background-color: #388e3c;
+      transform: translateY(-2px);
+    }
+    
+    /* 検索バーエリア */
+    .search-box {
+      background-color: var(--surface-color);
+      border: 2px solid var(--lime-green);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--fresh-green);
+      background-color: var(--pale-yellow);
+    }
+
+    .search-clear-btn {
+      background-color: #f1f8e9;
+      color: var(--primary-green);
+      border: 1px solid var(--lime-green);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--soft-yellow);
+    }
+
+    .search-status {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      background-color: var(--surface-color);
+      border: 2px dashed var(--lime-green);
+      border-radius: 12px;
+      padding: 28px 16px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+    
+    /* フッター設定 */
+    .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #718096;
+        font-size: 0.85rem;
+    }
+
+    /* スマホ表示の調整 */
+    @media (max-width: 600px) {
+      .guide-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+      }
+
+      .guide-speech::before,
+      .guide-speech::after {
+        display: none;
+      }
+
+      .word-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="top-nav">
+        <a href="../index.html" class="back-btn-top" onclick="if (history.length > 1) { history.back(); return false; }">
+          ← 前のページに戻る
+        </a>
+      </div>
+      <h1>HTML / CSS 英単語リスト</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- 導入 -->
+    <div class="guide-box">
+      <img src="../lecture/images/susumu_icon.webp" alt="キャラクターのアイコン" class="guide-icon">
+      <div class="guide-speech">
+        <p>このページでは、「日本ではあまり馴染みのない英単語を含むタグやプロパティ」と「それとセットで覚えておきたいタグ・プロパティ・関数」をリストアップしているよ！「HTMLやCSSの勉強を始めたけど、英語が苦手なので覚えにくい……」と困っている人は参考にしてみてね！</p>
+      </div>
+    </div>
+    
+    <!-- 検索バー -->
+    <div class="search-box" role="search">
+      <input
+        type="search"
+        id="wordSearch"
+        class="search-input"
+        placeholder="英単語・意味・解説文で検索（例：flex、余白、中央）"
+        aria-label="英単語を検索"
+      >
+      <button type="button" id="clearSearch" class="search-clear-btn">クリア</button>
+      <p id="searchStatus" class="search-status" aria-live="polite"></p>
+    </div>
+
+    <!-- 該当なしメッセージ -->
+    <p id="noResults" class="no-results">一致する単語が見つかりませんでした。別のキーワードで試してみてください。</p>
+
+    <!-- 目次 -->
+    <nav class="toc-nav" aria-label="カテゴリ目次">
+      <p class="toc-title">カテゴリから探す</p>
+      <ul class="toc-list">
+        <li><a href="#layout">レイアウト</a></li>
+        <li><a href="#position">要素の配置</a></li>
+        <li><a href="#decoration">背景・装飾</a></li>
+        <li><a href="#flexbox">フレックスボックス</a></li>
+        <li><a href="#grid">グリッドレイアウト</a></li>
+        <li><a href="#transform">変形・移動</a></li>
+        <li><a href="#structure">フォーム・文章構造</a></li>
+      </ul>
+    </nav>
+
+    <!-- レイアウトに関するプロパティ -->
+    <section id="layout" class="category-section">
+      <h2 class="category-title">レイアウトに関するプロパティ</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">height</span>
+            <span class="word-meaning">高さ / ハイト</span>
+          </div>
+          <p class="word-comment">要素の高さを指定するときに使うよ！幅を表す「width（ウィズ）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">width</span>
+            <span class="word-meaning">幅 / ウィズ</span>
+          </div>
+          <p class="word-comment">要素の幅を指定するときに使うよ！高さを表す「height（ハイト）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">margin</span>
+            <span class="word-meaning">余白 / マージン</span>
+          </div>
+          <p class="word-comment">要素の外側にある余白を指定するときに使うよ！内側にある余白を表す「padding（パディング）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">padding</span>
+            <span class="word-meaning">詰め物（内側の余白） / パディング</span>
+          </div>
+          <p class="word-comment">要素の内側にある余白を指定するときに使うよ！外側にある余白を表す「margin（マージン）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">align</span>
+            <span class="word-meaning">揃える / アライン</span>
+          </div>
+          <p class="word-comment">文字を中央寄せにする「text-align: center;」や、フレックスボックスの交差軸方向の配置を指定する「align-items」でよく使うよ！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 要素の配置に関するプロパティ -->
+    <section id="position" class="category-section">
+      <h2 class="category-title">要素の配置に関するプロパティ</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">position</span>
+            <span class="word-meaning">位置 / ポジション</span>
+          </div>
+          <p class="word-comment">要素の位置を指定するプロパティだよ！「static（スタティック）」「relative（リレーティブ）」「absolute（アブソリュート）」などの値があるよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">static</span>
+            <span class="word-meaning">静的 / スタティック</span>
+          </div>
+          <p class="word-comment">要素を通常の配置にする「position: static;」で使うよ！これは position の初期値で、「relative（リレーティブ）」や「absolute（アブソリュート）」などの位置指定を解除したいときにも使えるんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">relative</span>
+            <span class="word-meaning">相対的 / リレーティブ</span>
+          </div>
+          <p class="word-comment">要素を本来の位置を基準に移動させる「position: relative;」で使うよ！「absolute（アブソリュート）」で配置する子孫要素の位置の基準を作りたいときにもよく使うんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">absolute</span>
+            <span class="word-meaning">絶対的 / アブソリュート</span>
+          </div>
+          <p class="word-comment">要素を通常の配置から外して、位置を指定する「position: absolute;」で使うよ！基本的には、「position（ポジション）」が「static（スタティック）」以外に設定された最も近い祖先要素を基準に配置されるんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">fixed</span>
+            <span class="word-meaning">一定 / フィクスド</span>
+          </div>
+          <p class="word-comment">要素を基本的にブラウザの表示領域（ビューポート）を基準に固定する「position: fixed;」で使うよ！スクロールしても同じ場所に表示したい、追従ヘッダーやトップへ戻るボタンなどで便利なんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">sticky</span>
+            <span class="word-meaning">粘着性のある / スティッキー</span>
+          </div>
+          <p class="word-comment">通常の配置と固定配置を組み合わせた「position: sticky;」で使うよ！「top: 0;」などとセットで指定すると、スクロール中に要素を指定した位置に留められるんだ！親要素の範囲内でのみ追従するから気をつけよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">inset</span>
+            <span class="word-meaning">挿入（内側への位置指定） / インセット</span>
+          </div>
+          <p class="word-comment">top・right・bottom・leftをまとめて指定できる「位置指定」のプロパティだよ！position とセットで使うことが多いんだ。似たようなスペルの英単語の「insert（インサート）」とは違うから注意しよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">index</span>
+            <span class="word-meaning">索引・順番 / インデックス</span>
+          </div>
+          <p class="word-comment">要素の重なり順を指定する「z-index」で使うよ！要素が重なったとき、どちらを手前に表示するか調整できるんだ！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 背景・装飾に関するプロパティ -->
+    <section id="decoration" class="category-section">
+      <h2 class="category-title">背景・装飾に関するプロパティ</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">color</span>
+            <span class="word-meaning">色 / カラー</span>
+          </div>
+          <p class="word-comment">文字の色を指定するときに使うよ！背景の色を指定する「background-color」のように、ほかのプロパティ名と組み合わせて使うことも多いんだ。</p>
+        </article>
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">background</span>
+            <span class="word-meaning">背景 / バックグラウンド</span>
+          </div>
+          <p class="word-comment">背景に関する指定をするときに使うよ！背景の色を指定する「background-color」でよく使うほか、背景に画像を使用したいときなどにも使うんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">size</span>
+            <span class="word-meaning">大きさ / サイズ</span>
+          </div>
+          <p class="word-comment">文字の大きさを指定する「font-size」などでよく使うよ！「weight（ウェイト）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">weight</span>
+            <span class="word-meaning">重さ / ウェイト</span>
+          </div>
+          <p class="word-comment">文字を太くする「font-weight: bold;」でよく使うよ！「bold（ボールド）」には「太字」という意味があるよ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">border</span>
+            <span class="word-meaning">境界線 / ボーダー</span>
+          </div>
+          <p class="word-comment">要素の境界線を指定する「border」で使うよ！例えば、「border: 1px solid black;」なら黒い実線の枠を付けられるんだ！「box-sizing: border-box;」では、幅や高さに境界線と内側の余白を含めて計算するよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">radius</span>
+            <span class="word-meaning">半径 / ラディアス</span>
+          </div>
+          <p class="word-comment">要素の角を丸くしてデザインの印象を変える「border-radius」で使うよ！「border-radius: 50%;」のように指定すると、正方形の要素を丸くすることもできるんだ。</p>
+        </article>
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">solid</span>
+            <span class="word-meaning">実線・途切れのない / ソリッド</span>
+          </div>
+          <p class="word-comment">枠線の種類を実線にする「border: 1px solid black;」などで使うよ！「固体」「中身が詰まった」って意味の英単語からきているんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">display</span>
+            <span class="word-meaning">表示 / ディスプレイ</span>
+          </div>
+          <p class="word-comment">表示に関するいろいろな指定に使うよ！「display: none;」の場合は、画面上の表示だけでなくレイアウト上の領域も消えるんだ。</p>
+        </article>
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">block</span>
+            <span class="word-meaning">塊 / ブロック</span>
+          </div>
+          <p class="word-comment">要素を縦に並べて、幅や高さを指定できるようにする「display: block;」などで使うよ！横並びにする「inline（インライン）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">inline</span>
+            <span class="word-meaning">行の中 / インライン</span>
+          </div>
+          <p class="word-comment">文章の一部のように、要素を横に並べる「display: inline;」などで使うよ！基本的には幅や高さの指定ができないんだ。「block（ブロック）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">visibility</span>
+            <span class="word-meaning">可視性 / ビジビリティ</span>
+          </div>
+          <p class="word-comment">要素の可視性を指定するときに使うプロパティだよ！「visibility: hidden;」の場合は、「要素を画面上で非表示にしつつ、レイアウト上の領域は残す」という指示になるよ。「opacity: 0;」と違ってクリックはできないんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">opacity</span>
+            <span class="word-meaning">不透明度 / オパシティ</span>
+          </div>
+          <p class="word-comment">要素の透明度を指定するときに使うプロパティだよ！「opacity: 0;」は要素を非表示にするのではなく透明にするんだ。だから、レイアウト上の領域は残るしクリックもできるよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">hidden</span>
+            <span class="word-meaning">隠された / ヒドゥン</span>
+          </div>
+          <p class="word-comment">CSSでは「visibility: hidden;」や「overflow: hidden;」などで使うよ！HTMLでは、要素を非表示にする「hidden属性」としても使われるんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">overflow</span>
+            <span class="word-meaning">溢れる / オーバーフロー</span>
+          </div>
+          <p class="word-comment">要素からはみ出した内容をどう扱うか指定するプロパティだよ！「overflow: scroll;」では、要素の中をスクロールして、はみ出した内容を確認できるようになるんだ！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- フレックスボックスに関するプロパティ -->
+    <section id="flexbox" class="category-section">
+      <h2 class="category-title">フレックスボックスに関するプロパティ</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">flex</span>
+            <span class="word-meaning">柔軟 / フレックス</span>
+          </div>
+          <p class="word-comment">要素の配置をフレックスに指定するための「display: flex;」で使うよ！子要素を横並びにするだけでなく、いろんなことが柔軟にできて便利なんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">direction</span>
+            <span class="word-meaning">方向 / ダイレクション</span>
+          </div>
+          <p class="word-comment">フレックスアイテムを並べる方向を指定する「flex-direction」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">column</span>
+            <span class="word-meaning">列 / カラム</span>
+          </div>
+          <p class="word-comment">子要素を縦並びにする「flex-direction: column;」などで使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">row</span>
+            <span class="word-meaning">行 / ロー</span>
+          </div>
+          <p class="word-comment">子要素を横並びにする「flex-direction: row;」などで使うよ！ただし、必ず画面の左から右になるわけではなく、文字の方向などによって変わるんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">justify</span>
+            <span class="word-meaning">揃える / ジャスティファイ</span>
+          </div>
+          <p class="word-comment">フレックスボックスの主軸方向の配置を指定する「justify-content」で使うよ！もともとは（文章の両端などを）調整して揃えるって意味があるんだ。交差軸方向の配置を指定する「align-items」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">items</span>
+            <span class="word-meaning">項目 / アイテムズ</span>
+          </div>
+          <p class="word-comment">フレックスボックスの交差軸方向の配置を指定する「align-items」で使うよ！主軸方向の配置を指定する「justify-content」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">content</span>
+            <span class="word-meaning">内容 / コンテンツ</span>
+          </div>
+          <p class="word-comment">「justify-content」や「align-content」で使うよ！「align-content」は、複数行になったフレックスアイテムの行全体の配置を調整するときなどに使うんだ。「align-items」とは役割が違うから注意しよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">gap</span>
+            <span class="word-meaning">隙間 / ギャップ</span>
+          </div>
+          <p class="word-comment">子要素同士の間隔を空けるときに使うよ！グリッドレイアウトでも共通で使えるんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">wrap</span>
+            <span class="word-meaning">包む・折り返す / ラップ</span>
+          </div>
+          <p class="word-comment">フレックスボックスの折り返しの設定を指定する「flex-wrap」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">between</span>
+            <span class="word-meaning">間 / ビトウィーン</span>
+          </div>
+          <p class="word-comment">最初と最後の子要素を両端に配置し、残りの要素を均等に配置する「justify-content: space-between;」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">around</span>
+            <span class="word-meaning">周辺 / アラウンド</span>
+          </div>
+          <p class="word-comment">各要素の前後に均等な余白を設ける「justify-content: space-around;」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">evenly</span>
+            <span class="word-meaning">均等に / イーブンリー</span>
+          </div>
+          <p class="word-comment">要素間と両端の余白を均等に配置する「justify-content: space-evenly;」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">stretch</span>
+            <span class="word-meaning">伸ばす / ストレッチ</span>
+          </div>
+          <p class="word-comment">サイズが自動の場合などに交差軸方向へ伸ばす「align-items: stretch;」で使うよ！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- グリッドレイアウトに関する単語 -->
+    <section id="grid" class="category-section">
+      <h2 class="category-title">グリッドレイアウトに関する単語</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">columns</span>
+            <span class="word-meaning">列 / カラムズ</span>
+          </div>
+          <p class="word-comment">列の幅や並び方を指定する「grid-template-columns」で使うよ！フレックスボックスの「column」とは単数形・複数形の違いがあるんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">row</span>
+            <span class="word-meaning">行 / ロー</span>
+          </div>
+          <p class="word-comment">行の高さを指定する「grid-template-rows」などで使うよ！列の幅と数を指定する「grid-template-columns」とセットで覚えよう！「grid-template-rows」では複数形の「rows」になるから注意してね！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">areas</span>
+            <span class="word-meaning">領域 / エリアズ</span>
+          </div>
+          <p class="word-comment">名前付きのグリッド領域を指定する「grid-template-areas」で使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">template</span>
+            <span class="word-meaning">ひな型 / テンプレート</span>
+          </div>
+          <p class="word-comment">「grid-template-columns」「grid-template-rows」「grid-template-areas」など、グリッドレイアウトでよく使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">repeat</span>
+            <span class="word-meaning">繰り返す / リピート</span>
+          </div>
+          <p class="word-comment">「grid-template-columns: repeat(3, 1fr);」のように、同じ指定を繰り返すときに使う関数だよ！この例では、利用できる幅を均等に分けた列を3つ作るんだ！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 要素の変形・移動に関するプロパティ -->
+    <section id="transform" class="category-section">
+      <h2 class="category-title">要素の変形・移動に関するプロパティ</h2>
+      <div class="word-grid">
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">transition</span>
+            <span class="word-meaning">移行 / トランジション</span>
+          </div>
+          <p class="word-comment">プロパティの値が変わる際に、その変化を滑らかにするプロパティなんだ。色やサイズ、「transform」で指定した状態などに使うよ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">transform</span>
+            <span class="word-meaning">変換 / トランスフォーム</span>
+          </div>
+          <p class="word-comment">要素を拡大・縮小させたり、移動や回転をさせたいときに使うよ！「transition」とスペルが似ていて紛らわしいけど、ロボットが変形する映画「トランスフォーマー」を思い浮かべると覚えやすいかも？</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- フォーム・文章構造に関するタグ -->
+    <section id="structure" class="category-section">
+      <h2 class="category-title">フォーム・文章構造に関するタグ</h2>
+      <div class="word-grid">
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">table</span>
+            <span class="word-meaning">表 / テーブル</span>
+          </div>
+          <p class="word-comment">表を作るときに使う&lt;table&gt;タグで使うよ！行を表す「tr」やデータセルを表す「td」などのタグと一緒に使って表を組み立てるんだ！表のタイトルや説明を表す「caption（キャプション）」とセットで覚えよう！</p>
+        </article>
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">caption</span>
+            <span class="word-meaning">表のタイトル・説明 / キャプション</span>
+          </div>
+          <p class="word-comment">表のタイトルや説明を表す&lt;caption&gt;タグで使うよ！表を作る「table（テーブル）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">figure</span>
+            <span class="word-meaning">図・画像 / フィギュア</span>
+          </div>
+          <p class="word-comment">画像などの独立したコンテンツをまとめる&lt;figure&gt;や、&lt;figcaption&gt;のタグで使うよ！&lt;figcaption&gt;は「figure」と「caption」が合体した言葉で、「図などの説明文」といった意味になるんだ。</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">section</span>
+            <span class="word-meaning">区分 / セクション</span>
+          </div>
+          <p class="word-comment">ページ内のテーマ別のまとまりを表す&lt;section&gt;タグで使うよ！「article（アーティクル）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">article</span>
+            <span class="word-meaning">記事 / アーティクル</span>
+          </div>
+          <p class="word-comment">単独でも意味が通じる記事や投稿を表す&lt;article&gt;タグで使うよ！「section（セクション）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">aside</span>
+            <span class="word-meaning">余談 / アサイド</span>
+          </div>
+          <p class="word-comment">本文に関連する補足情報や、余談などを表す&lt;aside&gt;タグで使うよ！補足説明や関連記事などに使われるんだ！</p>
+        </article>
+        
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">form</span>
+            <span class="word-meaning">入力フォーム / フォーム</span>
+          </div>
+          <p class="word-comment">お問い合わせ欄など、入力内容を送信するひとまとまりを表す&lt;form&gt;タグで使うよ！中に&lt;input&gt;や&lt;textaream&gt;
+        などのタグを入れて使うんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">label</span>
+            <span class="word-meaning">名札・見出し / ラベル</span>
+          </div>
+          <p class="word-comment">入力欄が「何を入力する場所か」を表す&lt;label&gt;タグで使うよ！&lt;input&gt;とセットで使うと、文字をクリックしたときにも入力欄を選べて便利なんだ！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">input</span>
+            <span class="word-meaning">入力 / インプット</span>
+          </div>
+          <p class="word-comment">1行の入力欄やチェックボックスなどを表す&lt;input&gt;タグで使うよ！「textarea（テキストエリア）」とセットで覚えよう！</p>
+        </article>
+
+        <article class="word-card">
+          <div class="word-header">
+            <span class="word-en">textarea</span>
+            <span class="word-meaning">入力欄 / テキストエリア</span>
+          </div>
+          <p class="word-comment">複数行のテキストの入力欄を表す&lt;textarea&gt;タグで使うよ！「input（インプット）」とセットで覚えよう！</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="bottom-nav">
+      <a href="../index.html" class="back-btn-bottom" onclick="if (history.length > 1) { history.back(); return false; }">
+        ← 前のページに戻る
+      </a>
+    </div>
+  </main>
+  
+  <!-- フッター -->
+  <footer>
+    <p class="copyright">&copy; Stoat Labo / okojo All Rights Reserved. / ⓒKonami Digital Entertainment</p>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('wordSearch');
+      const clearBtn = document.getElementById('clearSearch');
+      const statusText = document.getElementById('searchStatus');
+      const noResults = document.getElementById('noResults');
+      const sections = Array.from(document.querySelectorAll('.category-section'));
+      const cards = Array.from(document.querySelectorAll('.word-card'));
+      const totalCount = cards.length;
+
+      function updateStatus(visibleCount, query) {
+        if (!query) {
+          statusText.textContent = `全 ${totalCount} 語を表示中`;
+        } else {
+          statusText.textContent = `「${query}」の検索結果：${visibleCount} 件 / ${totalCount} 語`;
+        }
+      }
+
+      function filterWords() {
+        const rawQuery = searchInput.value.trim();
+        const query = rawQuery.toLowerCase();
+        let visibleTotal = 0;
+
+        sections.forEach((section) => {
+          const sectionCards = Array.from(section.querySelectorAll('.word-card'));
+          let sectionVisible = 0;
+
+          sectionCards.forEach((card) => {
+            const text = card.textContent.toLowerCase();
+            const isMatch = !query || text.includes(query);
+            card.classList.toggle('is-hidden', !isMatch);
+            if (isMatch) {
+              sectionVisible++;
+              visibleTotal++;
+            }
+          });
+
+          section.classList.toggle('is-hidden', sectionVisible === 0);
+        });
+
+        noResults.style.display = visibleTotal === 0 ? 'block' : 'none';
+        updateStatus(visibleTotal, rawQuery);
+      }
+
+      searchInput.addEventListener('input', filterWords);
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterWords();
+        searchInput.focus();
+      });
+
+      // 初期表示の件数を表示
+      updateStatus(totalCount, '');
+    })();
+  </script>
+  
+</body>
+</html>
